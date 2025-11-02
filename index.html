@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Urbano</title>
+  <meta name="description" content="Marmitas fit, sucos naturais e café. Peça agora pelo WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root{
+      --accent:#ffde59; /* destaque amarelo */
+      --fg:#f6f7f8;
+      --muted:#cbd5e1;
+      --ink:#0b1220;
+      --glass: rgba(10, 15, 25, .55);
+      --glass-strong: rgba(10, 15, 25, .72);
+      --radius: 18px;
+      --maxw: 1120px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:"Open Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--fg);
+      background:#0f172a;
+    }
+
+    /* Background */
+    body::before{
+      content:""; position:fixed; inset:0; z-index:-2;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(255,255,255,.07), transparent 60%),
+        linear-gradient(to bottom, rgba(0,0,0,.35), rgba(0,0,0,.65)),
+        url("assets/bg-urbano.jpg") center/cover no-repeat;
+    }
+
+    /* contêiner */
+    .wrap{width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:20px}
+
+    header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(8px); background:var(--glass);
+      border-bottom:1px solid rgba(255,255,255,.06)}
+    .bar{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; gap:10px; align-items:center}
+    .logo{height:70px; width:auto; object-fit:contain; display:block; max-width:120px; margin:0; padding:0;}
+    .brand h1{font-size:1rem; line-height:1}
+    nav a{color:var(--fg); text-decoration:none; opacity:.9; font-weight:600; margin-left:18px}
+    nav a:hover{opacity:1}
+
+    .hero{padding:72px 0 48px}
+    .card{background:var(--glass-strong); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius);
+      box-shadow:0 10px 40px rgba(0,0,0,.3)}
+    .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:28px}
+    @media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+
+    .badge{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; font-weight:700; background:rgba(255,222,89,.18); color:#fff; border:1px solid rgba(255,222,89,.5)}
+    .title{font-size:clamp(1.9rem, 1.3rem + 2.2vw, 3.2rem); line-height:1.15; margin:14px 0 10px; font-weight:800}
+    .sub{margin:0 0 18px; color:var(--muted); font-weight:600}
+
+    .cta{display:flex; gap:12px; flex-wrap:wrap}
+    .btn{appearance:none; cursor:pointer; border:0; padding:14px 18px; border-radius:12px; font-weight:800; letter-spacing:.3px}
+    .btn-primary{background:var(--accent); color:#222}
+    .btn-primary:hover{filter:brightness(.95)}
+    .btn-ghost{background:transparent; color:#fff; border:1px solid rgba(255,255,255,.18)}
+    .btn-ghost:hover{background:rgba(255,255,255,.06)}
+
+    /* HERO MEDIA: imagem única */
+    .hero-media{display:flex; justify-content:center; align-items:center; padding:0}
+    .hero-media img.hero-img{width:100%; height:auto; display:block; border-radius:var(--radius); box-shadow:0 8px 32px rgba(0,0,0,.35); object-fit:cover}
+    .hero-media img.hero-img:hover{transform:scale(1.01); transition:transform .25s ease}
+
+    section{padding:42px 0}
+
+    /* Cardápio */
+    .menu{display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:18px}
+    .menu .left{grid-column: span 5}
+    .menu .right{grid-column: span 7}
+    @media (max-width:1000px){.menu .left,.menu .right{grid-column:1/-1}}
+
+    .panel{padding:22px; border-radius:var(--radius); background:var(--glass); border:1px solid rgba(255,255,255,.08)}
+    .panel h3{margin:0 0 8px; font-size:1.25rem}
+
+    .list{display:grid; gap:10px}
+    .item{display:flex; align-items:start; justify-content:space-between; gap:12px; padding:14px; border-radius:12px; background:rgba(255,255,255,.04); border:1px dashed rgba(255,255,255,.12)}
+    .item h4{margin:0; font-size:1rem}
+    .item p{margin:2px 0 0; color:var(--muted); font-size:.95rem}
+    .price{font-weight:800; color:var(--accent)}
+
+    /* Horários e Local */
+    .cols{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    @media (max-width:900px){.cols{grid-template-columns:1fr}}
+
+    footer{padding:28px 0 56px; color:var(--muted)}
+
+    /* Botão flutuante WhatsApp */
+    .float-wa{position:fixed; right:18px; bottom:18px; z-index:60}
+    .float-wa a{display:inline-flex; align-items:center; gap:10px; background:#25D366; color:#031b0d; font-weight:900; padding:14px 18px; border-radius:999px; text-decoration:none; box-shadow:0 20px 35px rgba(0,0,0,.35)}
+
+    /* Utilitários */
+    .muted{color:var(--muted)}
+    .caps{letter-spacing:.12em; text-transform:uppercase; font-weight:800; opacity:.9}
+    .divider{height:1px; background:linear-gradient(to right, transparent, rgba(255,255,255,.12), transparent); margin:18px 0}
+    .center{text-align:center}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <img src="imagens/logo oficial menor.png" alt="Logo Urbano" class="logo"/>
+      </div>
+      <nav>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#horarios">Informações</a>
+        <a href="#local">Peça já!</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="card" style="padding:24px 24px 28px">
+          <span class="badge caps">Aqui tem saúde, sabor e praticidade</span>
+          <h2 class="title">Marmitas fit, sucos naturais e aquele cafezinho gostoso!</h2>
+          <p class="sub">Escolha sua combinação favorita e peça direto pelo WhatsApp. Retire no restaurante ou receba em casa.</p>
+          <div class="cta">
+            <button class="btn btn-primary" id="btn-whats-hero">Pedir no WhatsApp</button>
+            <a class="btn btn-ghost" href="#cardapio">Ver opções</a>
+          </div>
+          <div class="divider"></div>
+          <p class="muted" style="margin:0">💡 Dica: salve esta página como atalho para pedir mais rápido da próxima vez.</p>
+        </div>
+
+        <!-- HERO: imagem única -->
+        <div class="hero-media card">
+          <img src="imagens/informativo 01.png" alt="Informativo Urbano — Marmitas, Sucos e Café" class="hero-img">
+        </div>
+      </div>
+    </section>
+
+    <section id="cardapio">
+      <div class="menu">
+        <aside class="left">
+          <div class="panel">
+            <h3 class="caps">Sucos Naturais - Sabores</h3>
+            <div class="list">
+              <div class="item"><div><h4>Uva</h4></div></div>
+              <div class="item"><div><h4>Morango</h4></div></div>
+              <div class="item"><div><h4>Abacaxi</h4></div></div>
+              <div class="item"><div><h4>Laranja com Acerola</h4></div></div>
+              <div class="item"><div><h4>Caju com Manga</h4></div></div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="right">
+          <div class="panel">
+            <h3 class="caps">Monte sua Marmita</h3>
+            <div class="list">
+              <div class="item">
+                <div>
+                  <h4>Proteínas</h4>
+                  <p>Frango grelhado, carne magra, ovo</p>
+                </div>
+              </div>
+              <div class="item">
+                <div>
+                  <h4>Acompanhamentos</h4>
+                  <p>Arroz integral, purê, legumes, feijão, saladinhas</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="horarios">
+      <div class="cols">
+        <div class="panel">
+          <h3 class="caps">Horários</h3>
+          <p class="muted">Segunda a Sex — 10h às 14h<br>Sábado — 10h às 14h</p>
+        </div>
+        <div class="panel" id="local">
+          <h3 class="caps">Localização</h3>
+          <p class="muted">Av. Coronel Antonio Paulino da Costa, 372, Centro, Monte Santo de Minas - MG</p>
+          <p><a class="btn btn-ghost" href="https://maps.google.com" target="_blank" rel="noopener">Abrir no Maps</a></p>
+        </div>
+        <div class="panel">
+          <h3 class="caps">Formas de Pedido</h3>
+          <p class="muted">Retirada no balcão • Delivery (consulte taxa) • Agendamentos</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="panel center">
+        <p style="margin:0"><strong>Quer agilizar?</strong> Clique no botão e mande seu pedido pelo WhatsApp. ✨</p>
+        <p style="margin:.7rem 0 0"><button class="btn btn-primary" id="btn-whats-bottom">Pedir agora</button></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="divider"></div>
+      <small class="muted">© <span id="y"></span> Todos os direitos reservados. Feito com ♥ por Agência de Marketing Raiz Digital!</small>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante WhatsApp -->
+  <div class="float-wa">
+    <a id="btn-whats-float" href="#" aria-label="Abrir conversa no WhatsApp">WhatsApp</a>
+  </div>
+
+  <script>
+    // ======== CONFIGURAÇÕES RÁPIDAS ========
+    const WA_NUMBER = "5535998318324"; // somente dígitos
+
+    const DEFAULT_MSG = (
+      nome => `Olá! Quero pedir uma *marmita fit*. Vim pelo QR Code. (${nome})`
+    )(document.title);
+
+    // ======== Implementação ========
+    const $y = document.getElementById('y');
+    if ($y) $y.textContent = new Date().getFullYear();
+
+    function buildWaUrl(){
+      const params = new URLSearchParams(window.location.search);
+      const src = params.get('src') || 'qr';
+      const utm = `?utm_source=${encodeURIComponent(src)}&utm_medium=qr&utm_campaign=marmitas_fit`;
+      const msg = DEFAULT_MSG + `\nOrigem: ${src}`;
+      return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}${utm}`;
+    }
+
+    function wire(id){
+      const el = document.getElementById(id); if(!el) return;
+      el.addEventListener('click', (e)=>{ e.preventDefault(); window.open(buildWaUrl(), '_blank'); });
+    }
+
+    ["btn-whats-hero","btn-whats-bottom","btn-whats-float"].forEach(wire);
+
+    document.querySelectorAll('nav a').forEach(a=>{
+      a.addEventListener('keydown', e=>{ if(e.key==="Enter"){ a.click(); } });
+    });
+  </script>
+</body>
+</html>
